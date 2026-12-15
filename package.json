@@ -1,0 +1,102 @@
+{
+  "name": "@compressor-app/strapi-plugin",
+  "version": "0.1.0",
+  "description": "Strapi plugin for Compressor: compresses uploaded images, PDFs, audio and video, and every image format Strapi generates",
+  "keywords": [
+    "strapi",
+    "strapi-plugin",
+    "compressor",
+    "compression",
+    "image-compression",
+    "image-optimization",
+    "media-library",
+    "video-compression",
+    "pdf"
+  ],
+  "author": "Compressor",
+  "license": "MIT",
+  "homepage": "https://github.com/compressor-app/compressor-strapi#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/compressor-app/compressor-strapi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/compressor-app/compressor-strapi/issues"
+  },
+  "type": "commonjs",
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-admin": {
+      "types": "./dist/admin/src/index.d.ts",
+      "source": "./admin/src/index.ts",
+      "import": "./dist/admin/index.mjs",
+      "require": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
+    },
+    "./strapi-server": {
+      "types": "./dist/server/src/index.d.ts",
+      "source": "./server/src/index.ts",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "strapi-plugin build",
+    "verify": "strapi-plugin verify",
+    "typecheck": "tsc -p server/tsconfig.json --noEmit && tsc -p admin/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "dev": "cd dev && strapi develop",
+    "prepublishOnly": "npm run build && npm run verify",
+    "dev:admin": "cd dev && strapi admin:create-user --firstname=Dev --email=dev@example.com --password=Throwaway-1234"
+  },
+  "dependencies": {
+    "@compressor-app/sdk": "^0.1.1"
+  },
+  "peerDependencies": {
+    "@strapi/design-system": "^2.0.0",
+    "@strapi/icons": "^2.0.0",
+    "@strapi/strapi": "^5.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-intl": "^6.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "strapi": {
+    "kind": "plugin",
+    "name": "compressor",
+    "displayName": "Compressor",
+    "description": "Compresses uploaded images, PDFs, audio and video, and every image format Strapi generates"
+  },
+  "devDependencies": {
+    "@strapi/design-system": "^2.6.0",
+    "@strapi/icons": "^2.6.0",
+    "@strapi/plugin-users-permissions": "^5.66.0",
+    "@strapi/sdk-plugin": "^6.1.1",
+    "@strapi/strapi": "^5.66.0",
+    "@strapi/typescript-utils": "^5.66.0",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "better-sqlite3": "^12.11.1",
+    "pg": "^8.23.1",
+    "prettier": "^3.10.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-intl": "^6.8.9",
+    "react-router-dom": "^6.30.6",
+    "sharp": "^0.35.6",
+    "styled-components": "^6.7.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}

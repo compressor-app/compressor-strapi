@@ -1,0 +1,17 @@
+node_modules
+dist
+.DS_Store
+*.log
+*.tsbuildinfo
+*.tgz
+.env
+.env.*
+!.env.example
+dev/.strapi
+dev/.strapi-updater.json
+dev/.tmp
+dev/build
+dev/dist
+dev/types
+dev/public/uploads/*
+!dev/public/uploads/.gitkeep

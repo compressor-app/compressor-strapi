@@ -1,0 +1,59 @@
+name: Release
+
+# Conventional commits (feat:, fix:, ...) on main keep a release PR open (release-please).
+# Merging that PR bumps the version, updates CHANGELOG.md, creates the vX.Y.Z tag and the
+# GitHub release, and the publish job puts the package on npm.
+#
+# npm authentication, one of:
+#   - Trusted publishing: on npmjs.com, add this repository and release.yml as a
+#     trusted publisher of the package. No secret is needed.
+#   - A granular access token with publish rights, as the NPM_TOKEN secret. npm
+#     needs this for the first release, because a trusted publisher can only be
+#     added to a package that exists.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  release:
+    name: Release PR
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.rp.outputs.release_created }}
+    steps:
+      - id: rp
+        uses: googleapis/release-please-action@v4
+
+  publish:
+    name: Publish to npm
+    needs: release
+    if: needs.release.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Publish
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          fi
+          npm publish --provenance --access public
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
