@@ -4,6 +4,8 @@
 
 > **Try Compressor free.** Every account starts with 200 MB of compression and full API access. No credit card needed. [Create a free account](https://app.compressor.app/signup?utm_source=github&utm_medium=readme&utm_campaign=compressor-strapi)
 
+[![Watch the 32-second video: Compressor for Strapi](https://compressor.app/assets/images/videos/strapi-play.jpg)](https://compressor.app/videos/strapi)
+
 The official [Strapi](https://strapi.io) plugin for the [Compressor API](https://compressor.app/docs/api/getting-started).
 Files are compressed when they are uploaded to the media library: the file itself, its thumbnail and every responsive format Strapi generates. Images, PDF documents, audio and video.
 
