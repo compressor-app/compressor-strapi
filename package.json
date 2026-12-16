@@ -15,7 +15,7 @@
   ],
   "author": "Compressor",
   "license": "MIT",
-  "homepage": "https://github.com/compressor-app/compressor-strapi#readme",
+  "homepage": "https://compressor.app/integrations/strapi",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/compressor-app/compressor-strapi.git"
